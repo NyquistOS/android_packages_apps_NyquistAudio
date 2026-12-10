@@ -25,9 +25,10 @@ java_test_host {
 }
 
 // The NyquistOS audio settings: the DACs' settings and presets (IDac,
-// served by the audio HAL), bit-perfect playback, the DSD conversion and
-// the DACs' idle power-down delay. Shown in Settings > Sound, and as a
-// Quick Settings tile.
+// served by the audio HAL), bit-perfect playback, the DSD conversion, the
+// DACs' idle power-down delay, and the microphones' settings (IMic, also
+// served by the audio HAL). Shown in Settings > Sound, and as a Quick
+// Settings tile.
 android_app {
     name: "NyquistAudio",
     srcs: ["src/**/*.kt"],
@@ -42,6 +43,7 @@ android_app {
     static_libs: [
         "NyquistAudioCore",
         "//device/zaqe/p30:vendor.nyquist.hardware.audio.dac-V1-java",
+        "//device/zaqe/p30:vendor.nyquist.hardware.audio.mic-V1-java",
         "SettingsLibCollapsingToolbarBaseActivity",
         "SettingsLibFooterPreference",
         "SettingsLibSelectorWithWidgetPreference",
@@ -53,8 +55,19 @@ android_app {
         "kotlinx_coroutines_android",
     ],
 
+    required: ["privapp_whitelist_com.nyquistos.audio"],
+
     optimize: {
         optimize: true,
         proguard_flags_files: ["proguard.flags"],
     },
+}
+
+// The privileged permissions of NyquistAudio.
+prebuilt_etc {
+    name: "privapp_whitelist_com.nyquistos.audio",
+    system_ext_specific: true,
+    sub_dir: "permissions",
+    src: "privapp-permissions-com.nyquistos.audio.xml",
+    filename_from_src: true,
 }

@@ -24,7 +24,7 @@ import kotlinx.coroutines.launch
 /**
  * The app's first screen: what the DACs are doing (the preset in effect,
  * their lock and rate, read from the chips every second) and the way to
- * the other screens.
+ * the other screens, the microphones' included.
  */
 class MainFragment : PreferenceFragmentCompat() {
     private lateinit var activePreset: Preference
@@ -77,9 +77,16 @@ class MainFragment : PreferenceFragmentCompat() {
             setIcon(R.drawable.ic_playback)
             intent = Intent(context, PlaybackActivity::class.java)
         }
+        val mic = Preference(context).apply {
+            setTitle(R.string.mic_title)
+            setSummary(R.string.mic_summary)
+            setIcon(R.drawable.ic_mic)
+            intent = Intent(context, MicActivity::class.java)
+        }
         settings.addPreference(dac)
         settings.addPreference(presets)
         settings.addPreference(playback)
+        settings.addPreference(mic)
 
         unavailable = FooterPreference(context).apply {
             setTitle(R.string.main_unavailable)

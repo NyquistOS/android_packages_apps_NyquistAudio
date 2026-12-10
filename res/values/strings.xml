@@ -16,6 +16,8 @@
     <string name="value_db_per_second"><xliff:g id="speed">%1$s</xliff:g> dB/s</string>
     <string name="value_khz"><xliff:g id="rate">%1$s</xliff:g> kHz</string>
     <string name="value_ms"><xliff:g id="time">%1$s</xliff:g> ms</string>
+    <string name="value_hz"><xliff:g id="frequency">%1$s</xliff:g> Hz</string>
+    <string name="value_volts"><xliff:g id="voltage">%1$s</xliff:g> V</string>
 
     <!-- Main screen -->
     <string name="main_status">Status</string>
@@ -41,6 +43,47 @@
     <string name="presets_summary">Built-in and saved sets of DAC settings</string>
     <string name="playback_title">Playback</string>
     <string name="playback_summary">Bit-perfect playback, idle power-down, DSD conversion</string>
+
+    <!-- Microphones -->
+    <string name="mic_title">Microphones</string>
+    <string name="mic_summary">Headset microphone, recording gain and low cut, bias</string>
+    <string name="mic_unavailable">This device does not offer microphone settings: its audio service has no microphone interface.</string>
+    <string name="mic_status">Status</string>
+    <string name="mic_input">Microphone</string>
+    <string name="mic_input_none">Not recording</string>
+    <string name="mic_input_built_in">Built-in microphone</string>
+    <string name="mic_input_headset">Headset microphone</string>
+    <string name="mic_input_muted"><xliff:g id="microphone">%1$s</xliff:g>, muted</string>
+    <string name="mic_format">Recording</string>
+    <string name="mic_format_summary"><xliff:g id="rate">%1$s</xliff:g>, <xliff:g id="processing">%2$s</xliff:g></string>
+    <string name="mic_format_unprocessed">unprocessed (low cut off, fixed gain)</string>
+    <string name="mic_format_processed">gain <xliff:g id="gain">%1$s</xliff:g>, low cut <xliff:g id="corner">%2$s</xliff:g></string>
+    <string name="mic_routing">Headset</string>
+    <string name="mic_preference">Microphone while a headset is plugged in</string>
+    <string name="mic_preference_automatic">The headset\'s microphone</string>
+    <string name="mic_preference_built_in">The built-in microphone</string>
+    <string name="mic_processed">Recordings</string>
+    <string name="mic_tuning">Tuning</string>
+    <string name="mic_tuning_summary"><xliff:g id="tuning">%1$s</xliff:g>: <xliff:g id="description">%2$s</xliff:g></string>
+    <string name="mic_tuning_custom">Custom gain and low cut</string>
+    <string name="mic_tuning_standard">Standard</string>
+    <string name="mic_tuning_standard_summary">speech at arm\'s length (18 dB, 35 Hz)</string>
+    <string name="mic_tuning_loud">Loud sound</string>
+    <string name="mic_tuning_loud_summary">concerts, rehearsals, close speech: more headroom (6 dB, 35 Hz)</string>
+    <string name="mic_tuning_quiet">Quiet sound</string>
+    <string name="mic_tuning_quiet_summary">distant or soft sources, rumble cut (24 dB, 75 Hz)</string>
+    <string name="mic_tuning_full_range">Full range</string>
+    <string name="mic_tuning_full_range_summary">music with its low end (18 dB, 5 Hz)</string>
+    <string name="mic_gain">Preamplifier gain</string>
+    <string name="mic_gain_explain">Amplifies the microphone before the converter, in steps of 6 dB. More gain lifts quiet sound above the converter\'s noise; less leaves headroom so that loud sound does not clip.</string>
+    <string name="mic_hpf">Low cut</string>
+    <string name="mic_hpf_off">Off</string>
+    <string name="mic_hpf_default"><xliff:g id="corner">%1$s</xliff:g> (default)</string>
+    <string name="mic_processed_footer">These apply to ordinary recordings, video, calls and live performance. Unprocessed recordings and voice recognition always record with the low cut off and <xliff:g id="gain">%1$d</xliff:g> dB of gain, so that they do not change with these settings. The low cut\'s corner is given at 48 kHz; at lower rates it is proportionally lower.</string>
+    <string name="mic_built_in">Built-in microphone</string>
+    <string name="mic_bias">Bias voltage</string>
+    <string name="mic_bias_default"><xliff:g id="voltage">%1$s</xliff:g> (default)</string>
+    <string name="mic_bias_footer">The voltage that powers the built-in microphone. The default suits it; change it only for a replacement capsule that needs another. A headset\'s microphone is powered by the jack.</string>
 
     <!-- DAC settings: level -->
     <string name="dac_level">Level</string>
@@ -249,6 +292,8 @@
     <string name="error_too_many_presets">There are as many presets as can be saved. Delete one first.</string>
     <string name="error_invalid">The DAC service refused a value.</string>
     <string name="error_property">The setting could not be changed.</string>
+    <string name="error_mic_driver">The audio codec did not accept the change. The previous settings are kept.</string>
+    <string name="error_mic_routing">Saved, but the system did not take the choice of microphone.</string>
 
     <!-- Quick Settings tile -->
     <string name="tile_label">DAC preset</string>

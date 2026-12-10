@@ -40,3 +40,7 @@ class PlaybackActivity : ScreenActivity() {
 class PresetsActivity : ScreenActivity() {
     override fun createFragment(): Fragment = PresetsFragment()
 }
+
+class MicActivity : ScreenActivity() {
+    override fun createFragment(): Fragment = MicFragment()
+}
