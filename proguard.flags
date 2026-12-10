@@ -1,0 +1,4 @@
+# Settings instantiates the injected activity by name, and the system the
+# tile service: both are kept by aapt's rules. The AIDL classes are reached
+# through binder only by name of their descriptor, which is kept with them.
+-keep class vendor.nyquist.hardware.audio.dac.** { *; }

@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    SPDX-FileCopyrightText: The NyquistOS Project
+    SPDX-License-Identifier: Apache-2.0
+-->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="app_name">Audio</string>
+
+    <!-- Entry in Settings > Sound -->
+    <string name="settings_entry_title">DAC and playback</string>
+    <string name="settings_entry_summary">Filters, presets, bit-perfect playback, DSD</string>
+
+    <!-- Units. [CHAR LIMIT=20] -->
+    <string name="value_dbfs"><xliff:g id="level">%1$s</xliff:g> dBFS</string>
+    <string name="value_db"><xliff:g id="level">%1$s</xliff:g> dB</string>
+    <string name="value_db_per_second"><xliff:g id="speed">%1$s</xliff:g> dB/s</string>
+    <string name="value_khz"><xliff:g id="rate">%1$s</xliff:g> kHz</string>
+    <string name="value_ms"><xliff:g id="time">%1$s</xliff:g> ms</string>
+
+    <!-- Main screen -->
+    <string name="main_status">Status</string>
+    <string name="main_active_preset">Preset</string>
+    <string name="main_no_preset">Custom settings, not saved as a preset</string>
+    <string name="main_connecting">Connecting to the audio service…</string>
+    <string name="main_unavailable_short">Not available on this device</string>
+    <string name="main_unavailable">This device does not offer DAC settings: its audio service has no DAC interface. Playback options still apply.</string>
+    <string name="main_lock">Signal lock</string>
+    <string name="main_lock_both">Both DACs are locked to the incoming signal</string>
+    <string name="main_lock_left_only">Only the left DAC is locked</string>
+    <string name="main_lock_right_only">Only the right DAC is locked</string>
+    <string name="main_lock_none">Not locked: nothing is playing, or the DACs are powered down</string>
+    <string name="main_rate">Sample rate</string>
+    <string name="main_rate_none">None</string>
+    <string name="main_rate_unknown">Locked; the rate is not known until the DACs\' clock is measured</string>
+    <string name="main_status_unknown">Unknown</string>
+    <string name="main_settings">Settings</string>
+
+    <string name="dac_title">DAC settings</string>
+    <string name="dac_summary">Level, filters, clock recovery, distortion compensation, automute</string>
+    <string name="presets_title">Presets</string>
+    <string name="presets_summary">Built-in and saved sets of DAC settings</string>
+    <string name="playback_title">Playback</string>
+    <string name="playback_summary">Bit-perfect playback, idle power-down, DSD conversion</string>
+
+    <!-- DAC settings: level -->
+    <string name="dac_level">Level</string>
+    <string name="dac_master_trim">Master trim</string>
+    <string name="dac_master_trim_explain">The DACs\' full-scale output. Lower it if the amplifier after the DACs clips, or to match the level of other sources. Applies after the volume and to bit-perfect playback too.</string>
+    <string name="dac_balance">Balance</string>
+    <string name="dac_balance_explain">Lowers one channel in 0.5 dB steps.</string>
+    <string name="balance_centered">Centered</string>
+    <string name="balance_left">Toward the left: right channel <xliff:g id="attenuation">%1$s</xliff:g> lower</string>
+    <string name="balance_right">Toward the right: left channel <xliff:g id="attenuation">%1$s</xliff:g> lower</string>
+
+    <!-- DAC settings: filters -->
+    <string name="dac_filters">Filters</string>
+    <string name="dac_filter_shape">Oversampling filter</string>
+    <string-array name="filter_shapes">
+        <item>Fast roll-off (linear phase)</item>
+        <item>Slow roll-off (linear phase)</item>
+        <item>Minimum phase</item>
+        <item>Custom coefficients</item>
+    </string-array>
+    <string name="dac_custom_filter">Custom filter coefficients</string>
+    <string name="dac_custom_filter_none">None loaded. Import a coefficient file to use a filter of your own.</string>
+    <string name="dac_custom_filter_loaded_sine">Loaded: 128 first-stage coefficients, second stage of 27 taps (sine symmetry)</string>
+    <string name="dac_custom_filter_loaded_cosine">Loaded: 128 first-stage coefficients, second stage of 28 taps (cosine symmetry)</string>
+    <string name="dac_custom_filter_import">Import from a file</string>
+    <string name="dac_custom_filter_export">Export the loaded coefficients</string>
+    <string name="dac_custom_filter_unload">Unload</string>
+    <string name="dac_custom_filter_file_name">dac-filter.txt</string>
+    <string name="dac_custom_filter_confirm_title">Load these coefficients?</string>
+    <string name="dac_custom_filter_load_and_use">Load and use</string>
+    <string name="dac_custom_filter_load_only">Load only</string>
+    <string name="dac_custom_filter_error">The file is not a valid coefficient file: <xliff:g id="reason">%1$s</xliff:g></string>
+    <string name="dac_custom_filter_error_line">Line <xliff:g id="line">%1$d</xliff:g> of the file is not valid: <xliff:g id="reason">%2$s</xliff:g></string>
+    <string name="dac_iir_bandwidth">IIR filter bandwidth</string>
+    <string-array name="iir_bandwidths">
+        <item>1.0757 × sample rate</item>
+        <item>1.1338 × sample rate</item>
+        <item>1.3605 × sample rate</item>
+        <item>1.5873 × sample rate</item>
+        <item>Bypassed</item>
+    </string-array>
+    <string name="dac_deemphasis">De-emphasis</string>
+    <string-array name="deemphases">
+        <item>Off</item>
+        <item>32 kHz</item>
+        <item>44.1 kHz</item>
+        <item>48 kHz</item>
+    </string-array>
+    <string name="dac_filters_footer">The oversampling filter shapes the response near the top of the audio band. Coefficient files are text: \"symmetry = sine\" or \"cosine\", then a [stage1] section with 128 and a [stage2] section with 14 signed 24-bit integers; \"#\" starts a comment. The DACs only select custom coefficients once both stages are loaded. De-emphasis is only for recordings made with pre-emphasis, at the rate chosen.</string>
+
+    <!-- DAC settings: DPLL -->
+    <string name="dac_dpll">Clock recovery (DPLL)</string>
+    <string name="dac_dpll_bandwidth">DPLL bandwidth</string>
+    <string name="dac_dpll_bandwidth_off">Off</string>
+    <string name="dac_dpll_bandwidth_value"><xliff:g id="bandwidth">%1$d</xliff:g> of 15</string>
+    <string name="dac_dpll_bandwidth_explain">How fast the DACs\' clock recovery follows the incoming clock. Lower rejects more jitter but may lose lock with an unsteady source; raise it if playback drops out.</string>
+    <string name="dac_dpll_lock_speed">DPLL lock speed</string>
+    <string name="dac_dpll_lock_speed_value"><xliff:g id="speed">%1$d</xliff:g>: locks after <xliff:g id="edges">%2$s</xliff:g> clock edges</string>
+    <string name="dac_dpll_lock_speed_explain">How many frame clock edges the DPLL counts before it reports lock. Above 96 kHz the DACs always count 16,384.</string>
+    <string name="dac_mute_on_unlock">Mute while unlocked</string>
+    <string name="dac_mute_on_unlock_summary">Silences the output until the DACs lock to the signal</string>
+    <string name="dac_ground_on_unlock">Ramp to ground while unlocked</string>
+    <string name="dac_ground_on_unlock_summary">Ramps the outputs to ground while the DACs are unlocked</string>
+
+    <!-- DAC settings: THD compensation -->
+    <string name="dac_thd">Distortion compensation</string>
+    <string name="dac_thd_compensation">THD compensation</string>
+    <string name="dac_thd_compensation_summary">Adds second and third harmonic terms to cancel those of the analog stages</string>
+    <string name="dac_thd_c2">Second harmonic (C2)</string>
+    <string name="dac_thd_c2_explain">The datasheet leaves it at 0 unless the output has been measured.</string>
+    <string name="dac_thd_c3">Third harmonic (C3)</string>
+    <string name="dac_thd_c3_explain">The datasheet leaves it at 0 unless the output has been measured.</string>
+    <string name="dac_thd_footer">Compensation only helps when its coefficients are tuned to this device\'s output, measured with an audio analyzer. Untuned values add distortion; with the coefficients at 0 it does nothing.</string>
+
+    <!-- DAC settings: automute -->
+    <string name="dac_automute">Automute</string>
+    <string name="dac_automute_time">Automute delay</string>
+    <string name="dac_automute_off">Off</string>
+    <string name="dac_automute_time_value"><xliff:g id="time">%1$d</xliff:g>: after <xliff:g id="delay_44">%2$s</xliff:g> at 44.1 kHz, <xliff:g id="delay_48">%3$s</xliff:g> at 48 kHz</string>
+    <string name="dac_automute_time_explain">How long the input must stay below the automute level before the DACs mute. Higher values mute sooner; 0 turns automute off.</string>
+    <string name="dac_automute_level">Automute level</string>
+    <string name="dac_automute_level_explain">Input below this level counts as silence.</string>
+    <string name="dac_automute_ramp">Ramp down on automute</string>
+    <string name="dac_automute_ramp_summary">Ramps the volume down to silence instead of muting at once</string>
+
+    <!-- DAC settings: ramps -->
+    <string name="dac_ramps">Ramps</string>
+    <string name="dac_volume_ramp_rate">Volume ramp rate</string>
+    <string name="dac_volume_ramp_rate_value"><xliff:g id="rate">%1$d</xliff:g>: <xliff:g id="speed">%2$s</xliff:g> at 48 kHz, full range in <xliff:g id="time">%3$s</xliff:g></string>
+    <string name="dac_volume_ramp_rate_explain">How fast volume changes and mutes ramp. Slower ramps are smoother, but every pause and track change waits for the mute to finish.</string>
+    <string name="dac_soft_start_time">Soft start time</string>
+    <string name="dac_soft_start_time_value"><xliff:g id="time">%1$d</xliff:g>: <xliff:g id="periods">%2$s</xliff:g> clock periods</string>
+    <string name="dac_soft_start_time_explain">How long the outputs take to ramp up at power-up and down at power-down, in periods of the DACs\' oscillator.</string>
+
+    <!-- DAC settings: output -->
+    <string name="dac_output">Output</string>
+    <string name="dac_polarity_invert">Invert polarity</string>
+    <string name="dac_polarity_invert_summary">Inverts the absolute phase of both channels</string>
+    <string name="dac_oscillator_bias">Oscillator drive</string>
+    <string-array name="oscillator_biases">
+        <item>Full (recommended)</item>
+        <item>Three quarters</item>
+        <item>Half</item>
+        <item>One quarter</item>
+    </string-array>
+    <string name="dac_footer">Changes apply at once and are kept across restarts. While music plays, the DACs mute for a moment during a change, except for balance.</string>
+
+    <!-- Range picker -->
+    <string name="range_decrease">Decrease</string>
+    <string name="range_increase">Increase</string>
+    <string name="range_bounds">From <xliff:g id="min">%1$s</xliff:g> to <xliff:g id="max">%2$s</xliff:g></string>
+    <string name="range_exact_hint">Exact value</string>
+    <string name="range_exact_error">Enter a value from <xliff:g id="min">%1$s</xliff:g> to <xliff:g id="max">%2$s</xliff:g></string>
+    <!-- A button that picks a marked value, as in "Default: 5". -->
+    <string name="range_mark"><xliff:g id="label">%1$s</xliff:g>: <xliff:g id="value">%2$s</xliff:g></string>
+    <string name="range_mark_default">Default</string>
+    <string name="range_mark_off">Off</string>
+    <string name="range_mark_center">Center</string>
+    <string name="range_mark_immediate">At once</string>
+    <string name="range_mark_hold_off">Hold-off</string>
+    <string name="range_mark_datasheet">Datasheet</string>
+
+    <!-- Playback -->
+    <string name="playback_output">Output</string>
+    <string name="playback_bit_perfect">Bit-perfect playback</string>
+    <string name="playback_bit_perfect_summary">Media plays untouched at its own rate and format, with the volume applied in the DACs, whenever only one app plays. Takes effect when playback next starts.</string>
+    <string name="playback_idle">Idle power-down delay</string>
+    <string name="playback_idle_immediately">Power down as soon as playback stops</string>
+    <string name="playback_idle_after">Power down <xliff:g id="seconds">%1$s</xliff:g> s after playback stops</string>
+    <string name="playback_idle_explain">Keeping the DACs powered a while avoids the delay and the settling of a power-up when the next track or a resumed track starts soon. A longer delay uses more battery while idle.</string>
+    <string name="playback_output_footer">Without bit-perfect playback, everything is mixed by the system at its output rate. With it, sounds of other apps are not heard while media plays.</string>
+    <string name="playback_dsd">DSD conversion</string>
+    <string name="playback_dsd_filter_phase">Filter phase</string>
+    <string-array name="dsd_filter_phases">
+        <item>Linear phase (default): constant delay, rings before transients</item>
+        <item>Minimum phase: no pre-ringing</item>
+    </string-array>
+    <string name="playback_dsd_filter_bandwidth">Filter bandwidth</string>
+    <string-array name="dsd_filter_bandwidths">
+        <item>Standard (default): flat to 30 kHz</item>
+        <item>Narrow: flat to 20 kHz, removes the most noise</item>
+        <item>Wide: flat to 40 kHz</item>
+    </string-array>
+    <string name="playback_dsd_output_rate">PCM rate</string>
+    <string-array name="dsd_output_rates">
+        <item>176.4 kHz (default; 192 kHz for the 48 kHz family)</item>
+        <item>88.2 kHz (96 kHz for the 48 kHz family)</item>
+    </string-array>
+    <string name="playback_dsd_gain">Level</string>
+    <string-array name="dsd_gains">
+        <item>+3 dB (default): never clips SACD-compliant content, 3 dB quieter than CD</item>
+        <item>+6 dB: as loud as CD, clips peaks above the 0 dB SACD level</item>
+        <item>0 dB: nothing below DSD full scale clips, 6 dB quieter than CD</item>
+    </string-array>
+    <string name="playback_dsd_channels">Channels</string>
+    <string-array name="dsd_channels">
+        <item>Stereo (default): mono on both sides, multichannel mixed down</item>
+        <item>As recorded</item>
+    </string-array>
+    <string name="playback_dsd_footer">DSD files are converted to PCM before they reach the DACs. These options apply when playback of a DSD file next starts; frequencies are for the 44.1 kHz family and scale for the 48 kHz family.</string>
+
+    <!-- Presets -->
+    <string name="presets_built_in">Built-in</string>
+    <string name="presets_user">Yours</string>
+    <string name="presets_user_none">None yet. Save the current settings to make one.</string>
+    <string name="presets_save">Save current settings as a preset</string>
+    <string name="presets_save_unsaved">The current settings are not saved yet</string>
+    <string name="presets_import">Import a preset</string>
+    <string name="presets_import_summary">From a preset file exported on this or another device</string>
+    <string name="presets_import_error">The file is not a valid preset: <xliff:g id="reason">%1$s</xliff:g></string>
+    <string name="presets_footer">Tap a preset to apply it. A preset saved with custom filter coefficients keeps them; other presets leave the loaded coefficients alone.</string>
+    <string name="preset_reference">Reference</string>
+    <string name="preset_reference_summary">The datasheet defaults: full-scale output (0 dB), fast roll-off filter, THD compensation off</string>
+    <string name="preset_low_gain">Low gain</string>
+    <string name="preset_low_gain_summary">Output 6.02 dB lower, the level of the original firmware\'s low gain mode. Everything else as in Reference: the original firmware\'s distortion compensation values are not used.</string>
+    <string name="preset_high_gain">High gain</string>
+    <string name="preset_high_gain_summary">Output 0.42 dB lower, the level of the original firmware\'s high gain mode. Everything else as in Reference: the original firmware\'s distortion compensation values are not used.</string>
+    <string name="preset_actions">Options for <xliff:g id="preset">%1$s</xliff:g></string>
+    <string name="preset_rename">Rename</string>
+    <string name="preset_export">Export to a file</string>
+    <string name="preset_delete">Delete</string>
+    <string name="preset_delete_title">Delete \"<xliff:g id="preset">%1$s</xliff:g>\"?</string>
+    <string name="preset_delete_message">The settings in effect do not change.</string>
+    <string name="preset_name_hint">Name</string>
+    <string name="preset_name_empty">Enter a name</string>
+    <string name="preset_name_invalid">Use up to 64 characters, without line breaks or control characters</string>
+    <string name="preset_new_name">My preset</string>
+    <!-- A free name made from a taken one, as in "My preset (2)". -->
+    <string name="preset_name_copy"><xliff:g id="name">%1$s</xliff:g> (<xliff:g id="number">%2$d</xliff:g>)</string>
+
+    <!-- Files -->
+    <string name="exported">Exported</string>
+    <string name="file_error_title">Cannot use the file</string>
+    <string name="file_read_error">The file cannot be read.</string>
+    <string name="file_write_error">The file cannot be written.</string>
+    <string name="file_too_large">The file is too large to be this kind of file.</string>
+    <string name="file_not_text">The file is not text.</string>
+
+    <!-- Errors -->
+    <string name="error_unavailable">The audio service is not reachable. Try again in a moment.</string>
+    <string name="error_driver">The DACs did not accept the change. The previous settings are kept.</string>
+    <string name="error_storage">Applied, but it could not be saved: it will be lost at the next restart.</string>
+    <string name="error_no_such_preset">That preset no longer exists.</string>
+    <string name="error_built_in_preset">Built-in presets cannot be changed.</string>
+    <string name="error_name_taken">A preset already has this name</string>
+    <string name="error_too_many_presets">There are as many presets as can be saved. Delete one first.</string>
+    <string name="error_invalid">The DAC service refused a value.</string>
+    <string name="error_property">The setting could not be changed.</string>
+
+    <!-- Quick Settings tile -->
+    <string name="tile_label">DAC preset</string>
+    <string name="tile_custom">Custom</string>
+    <string name="tile_unavailable">Unavailable</string>
+    <string name="tile_unsaved_title">Switch presets?</string>
+    <string name="tile_unsaved_message">The current DAC settings are not saved as a preset and will be replaced by <xliff:g id="preset">%1$s</xliff:g>.</string>
+    <string name="tile_unsaved_switch">Switch</string>
+</resources>

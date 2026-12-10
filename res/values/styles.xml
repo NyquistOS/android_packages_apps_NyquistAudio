@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    SPDX-FileCopyrightText: The NyquistOS Project
+    SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- The look of the Settings app's subpages (SettingsLib). -->
+    <style name="Theme.NyquistAudio" parent="@style/Theme.SubSettingsBase" />
+</resources>
