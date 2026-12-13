@@ -3,12 +3,23 @@
 // SPDX-License-Identifier: Apache-2.0
 //
 
-// The settings, the rules and the file formats of the DAC settings, in
-// plain Kotlin: shared by the app and its host tests.
+// The app's plain Kotlin: the domain (models, rules, repository interfaces
+// and use cases), the file formats of the data layer and the range rules of
+// the UI. Shared by the app and its host tests.
 java_library {
     name: "NyquistAudioCore",
     host_supported: true,
     srcs: ["core/src/**/*.kt"],
+    static_libs: [
+        "kotlinx_coroutines",
+        "kotlinx_serialization_json",
+    ],
+    libs: [
+        "dagger2",
+        "jsr330",
+    ],
+    plugins: ["dagger2-compiler"],
+    kotlin_plugins: ["kotlin-serialize-compiler-plugin"],
 }
 
 java_test_host {
@@ -28,7 +39,7 @@ java_test_host {
 // served by the audio HAL), bit-perfect playback, the DSD conversion, the
 // DACs' idle power-down delay, and the microphones' settings (IMic, also
 // served by the audio HAL). Shown in Settings > Sound, and as a Quick
-// Settings tile.
+// Settings tile. One activity of Compose screens, MVVM with Hilt.
 android_app {
     name: "NyquistAudio",
     srcs: ["src/**/*.kt"],
@@ -44,21 +55,28 @@ android_app {
         "NyquistAudioCore",
         "//device/zaqe/p30:vendor.nyquist.hardware.audio.dac-V1-java",
         "//device/zaqe/p30:vendor.nyquist.hardware.audio.mic-V1-java",
-        "SettingsLibCollapsingToolbarBaseActivity",
-        "SettingsLibFooterPreference",
-        "SettingsLibSelectorWithWidgetPreference",
-        "SettingsLibSettingsTheme",
-        "androidx.activity_activity-ktx",
-        "androidx.fragment_fragment-ktx",
-        "androidx.lifecycle_lifecycle-runtime-ktx",
-        "androidx.preference_preference",
+        "androidx.activity_activity-compose",
+        "androidx.compose.foundation_foundation",
+        "androidx.compose.material3_material3",
+        "androidx.compose.material_material-icons-core",
+        "androidx.compose.runtime_runtime",
+        "androidx.compose.ui_ui",
+        "androidx.hilt_hilt-lifecycle-viewmodel-compose",
+        "androidx.lifecycle_lifecycle-runtime-compose",
+        "androidx.lifecycle_lifecycle-viewmodel-compose",
+        "androidx.navigation3_navigation3-runtime",
+        "androidx.navigation3_navigation3-ui",
+        "hilt_android",
         "kotlinx_coroutines_android",
+        "kotlinx_serialization_core",
     ],
+    kotlin_plugins: ["kotlin-serialize-compiler-plugin"],
 
     required: ["privapp_whitelist_com.nyquistos.audio"],
 
     optimize: {
         optimize: true,
+        shrink_resources: true,
         proguard_flags_files: ["proguard.flags"],
     },
 }

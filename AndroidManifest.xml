@@ -18,8 +18,9 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.NyquistAudio">
 
-        <!-- Settings > Sound shows it (EXTRA_SETTINGS, from system apps only);
-             the Quick Settings tile's long press opens it. No launcher icon. -->
+        <!-- The app's one activity. Settings > Sound shows it (EXTRA_SETTINGS,
+             from system apps only); the Quick Settings tile's long press opens
+             it. No launcher icon. -->
         <activity
             android:name=".ui.MainActivity"
             android:exported="true"
@@ -44,33 +45,9 @@
                 android:resource="@drawable/ic_dac" />
         </activity>
 
-        <activity
-            android:name=".ui.DacActivity"
-            android:exported="false"
-            android:label="@string/dac_title"
-            android:parentActivityName=".ui.MainActivity" />
-
-        <activity
-            android:name=".ui.PlaybackActivity"
-            android:exported="false"
-            android:label="@string/playback_title"
-            android:parentActivityName=".ui.MainActivity" />
-
-        <activity
-            android:name=".ui.PresetsActivity"
-            android:exported="false"
-            android:label="@string/presets_title"
-            android:parentActivityName=".ui.MainActivity" />
-
-        <activity
-            android:name=".ui.MicActivity"
-            android:exported="false"
-            android:label="@string/mic_title"
-            android:parentActivityName=".ui.MainActivity" />
-
         <!-- AudioService forgets the preferred microphones at every boot. -->
         <receiver
-            android:name=".mic.MicBootReceiver"
+            android:name=".service.MicBootReceiver"
             android:directBootAware="true"
             android:exported="false">
             <intent-filter>
@@ -79,7 +56,7 @@
         </receiver>
 
         <service
-            android:name=".tile.PresetTileService"
+            android:name=".service.PresetTileService"
             android:exported="true"
             android:icon="@drawable/ic_dac"
             android:label="@string/tile_label"

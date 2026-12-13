@@ -1,5 +1,6 @@
-# Settings instantiates the injected activity by name, and the system the
-# tile service: both are kept by aapt's rules. The AIDL classes are reached
-# through binder only by name of their descriptor, which is kept with them.
+# Settings starts the activity by name, and the system the tile service and
+# the receiver: aapt's rules keep them. Hilt's and kotlinx.serialization's
+# libraries bring their own rules. The AIDL classes are reached through
+# binder only by name of their descriptor, which is kept with them.
 -keep class vendor.nyquist.hardware.audio.dac.** { *; }
 -keep class vendor.nyquist.hardware.audio.mic.** { *; }

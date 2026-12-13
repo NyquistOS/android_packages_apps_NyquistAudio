@@ -10,6 +10,9 @@
     <string name="settings_entry_title">DAC and playback</string>
     <string name="settings_entry_summary">Filters, presets, bit-perfect playback, DSD</string>
 
+    <!-- The back arrow of every screen. -->
+    <string name="navigate_up">Navigate up</string>
+
     <!-- Units. [CHAR LIMIT=20] -->
     <string name="value_dbfs"><xliff:g id="level">%1$s</xliff:g> dBFS</string>
     <string name="value_db"><xliff:g id="level">%1$s</xliff:g> dB</string>
